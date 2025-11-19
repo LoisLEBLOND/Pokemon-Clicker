@@ -1,0 +1,2704 @@
+/* Import Google Fonts pour un style moderne */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap');
+
+/* Vidéo de fond */
+#background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.6;
+}
+/* Masque les barres de défilement sans désactiver le scroll */
+:root { --hide-scrollbars: 1; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { width: 0px; height: 0px; }
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: transparent;
+  color: #e8e5d9;
+  text-align: center;
+  padding: 0;
+  margin: 0;
+  /* Autoriser le scroll global naturel; chaque onglet gère son overflow interne */
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Empêcher le scroll vers le haut lors du clic sur bouton */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus {
+  outline: none;
+}
+
+/* Overlay sombre pour améliorer la lisibilité */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: transparent;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Animation de clic (+1, +2, etc.) */
+.click-effect {
+  position: fixed;
+  color: #ffffff;
+  background: #27ae60;
+  font-size: 1.5rem;
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 9999;
+  animation: float-up 1s ease-out forwards;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.6);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(-100px);
+  }
+}
+
+.audio-controls {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px 5px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 38px;
+  transition: all 0.3s ease;
+}
+
+.audio-controls:hover {
+  background: rgba(0, 0, 0, 0.85);
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+.volume-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+}
+
+.volume-control label {
+  font-size: 0.9rem;
+  cursor: default;
+}
+
+.volume-control input[type="range"] {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 5px;
+  height: 70px;
+  padding: 0;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  border-radius: 2px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.volume-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #FFD700;
+  cursor: pointer;
+  box-shadow: 0 0 3px rgba(255, 215, 0, 0.5);
+  transition: all 0.2s;
+}
+
+.volume-control input[type="range"]::-webkit-slider-thumb:hover {
+  background: #FFA500;
+  transform: scale(1.2);
+  box-shadow: 0 0 6px rgba(255, 215, 0, 0.8);
+}
+
+.volume-control input[type="range"]::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #FFD700;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 3px rgba(255, 215, 0, 0.5);
+  transition: all 0.2s;
+}
+
+.volume-control input[type="range"]::-moz-range-thumb:hover {
+  background: #FFA500;
+  transform: scale(1.2);
+  box-shadow: 0 0 6px rgba(255, 215, 0, 0.8);
+}
+
+/* Firefox vertical slider */
+.volume-control input[type="range"]::-moz-range-track {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.volume-control span {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #fff;
+  min-width: 25px;
+  text-align: center;
+}
+
+.audio-toggle-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: rgba(231, 76, 60, 0.7);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-toggle-btn:hover {
+  background: rgba(231, 76, 60, 0.9);
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(231, 76, 60, 0.4);
+}
+
+.audio-toggle-btn.muted {
+  background: rgba(127, 140, 141, 0.7);
+}
+
+.audio-toggle-btn.muted:hover {
+  background: rgba(127, 140, 141, 0.9);
+}
+
+.header-controls {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(144, 238, 144, 0.5) 0%, rgba(152, 251, 152, 0.5) 100%);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 0.4rem 1rem;
+  min-height: 55px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.8rem;
+  align-items: center;
+  z-index: 1000;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  border-bottom: 2px solid rgba(144, 238, 144, 0.4);
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.points-lang-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-self: end;
+}
+
+.lang-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+#lang-select {
+  background: linear-gradient(145deg, rgba(52, 73, 94, 0.6), rgba(44, 62, 80, 0.7));
+  color: #e8e5d9;
+  border: 2px solid rgba(139, 69, 179, 0.3);
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+#lang-select:hover {
+  border-color: rgba(52, 152, 219, 0.6);
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+#lang-select option {
+  background: #1a1f2e;
+  color: #e8e5d9;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+.tab-select {
+  background: linear-gradient(145deg, rgba(52, 73, 94, 0.6), rgba(44, 62, 80, 0.7));
+  color: #e8e5d9;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid rgba(139, 69, 179, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.85rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-select::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.tab-select:hover::before {
+  left: 100%;
+}
+
+.tab-select:hover {
+  background: linear-gradient(145deg, rgba(52, 152, 219, 0.4), rgba(41, 128, 185, 0.5));
+  border-color: rgba(52, 152, 219, 0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+}
+
+.tab-select.active {
+  background: linear-gradient(145deg, #8b45b3, #6a3093);
+  color: #fff;
+  border-color: #a855c9;
+  box-shadow: 
+    0 8px 25px rgba(139, 69, 179, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Affichage du niveau et de l'XP */
+.level-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 200px;
+  justify-self: center;
+}
+
+.level-status {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-top: 0;
+  color: #ffd700;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  background: rgba(0,0,0,0.25);
+  padding: 1px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+}
+
+.level-info {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+#player-level {
+  color: #ffed4e;
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-shadow: 
+    0 0 20px rgba(255, 215, 0, 1),
+    0 0 30px rgba(255, 215, 0, 0.8),
+    0 2px 6px rgba(0, 0, 0, 1),
+    0 0 40px rgba(255, 237, 78, 0.6);
+}
+
+.xp-bar-container {
+  width: 200px;
+  height: 18px;
+  background: linear-gradient(145deg, rgba(26, 31, 46, 0.8), rgba(35, 39, 54, 0.7));
+  border-radius: 16px;
+  border: 2px solid rgba(139, 69, 179, 0.4);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 
+    inset 0 2px 8px rgba(0, 0, 0, 0.5),
+    0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.xp-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #8b45b3, #3498db, #2ecc71);
+  border-radius: 20px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow: 
+    0 0 20px rgba(139, 69, 179, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.2);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.xp-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Notification de montée de niveau */
+.level-up-notification {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  z-index: 10000;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.98) 0%, 
+    rgba(250, 250, 255, 0.98) 100%);
+  backdrop-filter: blur(10px);
+  padding: 2.5rem 3.5rem;
+  border-radius: 20px;
+  border: 3px solid;
+  border-image: linear-gradient(135deg, 
+    #ffd700 0%, 
+    #ffa500 50%, 
+    #ffd700 100%) 1;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 80px rgba(255, 215, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 215, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  opacity: 0;
+  overflow: hidden;
+}
+
+.level-up-notification::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, 
+    rgba(255, 215, 0, 0.15) 0%, 
+    transparent 70%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.level-up-notification::after {
+  content: '✨';
+  position: absolute;
+  font-size: 3rem;
+  top: -20px;
+  right: -20px;
+  animation: sparkle 1.5s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.level-up-notification.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes levelUpAnimation {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.05);
+    filter: blur(0);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.level-up-content h2 {
+  margin: 0 0 1rem 0;
+  font-size: 2.6rem;
+  color: transparent;
+  letter-spacing: 2px;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, 
+    #ff6b00 0%, 
+    #ffd700 50%, 
+    #ff6b00 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 2s linear infinite;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 8px rgba(255, 140, 0, 0.4));
+  text-align: center;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.level-up-content {
+  position: relative;
+  z-index: 1;
+}
+
+.level-up-content p {
+  margin: 0.8rem 0 0 0;
+  font-size: 1.5rem;
+  color: #333;
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.level-up-content strong {
+  color: #ff6600;
+  font-size: 2.2rem;
+  font-weight: 900;
+  display: inline-block;
+  animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  text-shadow: 0 2px 6px rgba(255, 102, 0, 0.4);
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.points-display, .playtime-display {
+  margin: 0;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #f39c12, #e67e22, #d35400);
+  padding: 0.4rem 1rem;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(243, 156, 18, 0.6);
+  box-shadow: 
+    0 6px 20px rgba(243, 156, 18, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  animation: pulse 2s infinite;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.playtime-display {
+  background: linear-gradient(135deg, #3498db, #2980b9, #1f6fa8);
+  box-shadow: 
+    0 6px 20px rgba(52, 152, 219, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(52, 152, 219, 0.6);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#points {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.tabs-container {
+  margin-top: 65px;
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 400%;
+  position: relative;
+  z-index: 1;
+  /* Empêcher le conteneur d'étendre la page en hauteur */
+  overflow: hidden;
+}
+#achievements-container {
+  max-width: 900px;
+  margin: 0.5rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 0.5rem 0.8rem 2rem;
+}
+
+.achievement-category {
+  background: linear-gradient(145deg, rgba(26,31,46,0.78), rgba(35,39,54,0.7));
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(139,69,179,0.35);
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.achievement-category h3 {
+  margin: 0 0 0.6rem 0;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.achievement-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(145deg, rgba(52,73,94,0.55), rgba(44,62,80,0.6));
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(139,69,179,0.25);
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.achievement-item:hover {
+  background: linear-gradient(145deg, rgba(52,152,219,0.4), rgba(41,128,185,0.45));
+  transform: translateY(-3px);
+}
+
+.achievement-item.completed {
+  background: linear-gradient(145deg, #2ecc71, #27ae60);
+  border-color: rgba(46,204,113,0.7);
+  box-shadow: 0 6px 22px rgba(46,204,113,0.4);
+  color: #fff;
+}
+
+.achievement-name {
+  font-weight: 600;
+  flex: 0 0 auto;
+  min-width: 140px;
+  text-align: left;
+}
+
+.achievement-condition {
+  opacity: 0.8;
+  font-size: 0.75rem;
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.achievement-reward {
+  font-weight: 700;
+  color: #f1c40f;
+  font-size: 0.75rem;
+  flex: 0 0 auto;
+  min-width: 80px;
+  text-align: right;
+}
+
+.tab-content {
+  /* Visible par défaut pour le slider horizontal translateX */
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  min-width: 100vw;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+  position: relative;
+  height: calc(100vh - 65px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Clicker large image centered */
+.clicker-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2rem 0;
+  position: relative; /* permet aux éléments absolus (floating) d'être positionnés par rapport à l'image */
+}
+
+/* Bouton de réinitialisation */
+.reset-btn {
+  position: fixed !important;
+  bottom: 1.5rem !important;
+  right: 1.5rem !important;
+  top: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  border: 2px solid rgba(231, 76, 60, 0.5);
+  background: linear-gradient(145deg, #e74c3c, #c0392b);
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.reset-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 16px rgba(231, 76, 60, 0.5);
+  border-color: rgba(231, 76, 60, 0.8);
+}
+
+.clickable-image {
+  max-width: 42vmin;
+  width: 42vmin;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 60px rgba(139, 69, 179, 0.6),
+    0 0 100px rgba(52, 152, 219, 0.4),
+    0 15px 50px rgba(0, 0, 0, 0.5),
+    inset 0 0 30px rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: brightness(1.1) contrast(1.05);
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.clickable-image:active {
+  animation: none;
+  transform: scale(0.92) translateY(0);
+  box-shadow: 
+    0 0 40px rgba(139, 69, 179, 0.6),
+    0 5px 30px rgba(0, 0, 0, 0.5);
+  filter: brightness(1) contrast(1);
+  transition: all 0.1s ease;
+}
+
+/* Floating gain animation shown when clicking the clicker image - GPU optimized */
+.floating-gain {
+  position: fixed;
+  transform: translateY(0) scale(1);
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 900;
+  font-size: 1.4rem;
+  pointer-events: none;
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease-out;
+  opacity: 1;
+  z-index: 1001;
+  white-space: nowrap;
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 1px;
+  text-shadow: 
+    0 2px 10px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(46, 204, 113, 0.8);
+  box-shadow: 
+    0 0 30px rgba(46, 204, 113, 0.6),
+    0 4px 15px rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  left: calc(50% + 10vw);
+  will-change: transform, opacity;
+}
+
+.floating-gain.up {
+  transform: translateY(-60px) scale(1.3);
+  opacity: 0;
+}
+
+#nextTab {
+  background: #2ecc71;
+  font-size: 1.1rem;
+  padding: 0.8rem 1.5rem;
+}
+
+h1 {
+  color: transparent;
+  background: linear-gradient(135deg, #8b45b3, #3498db, #2ecc71);
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 2rem;
+  text-shadow: 0 4px 20px rgba(139, 69, 179, 0.5);
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+h2 {
+  color: transparent;
+  background: linear-gradient(135deg, #3498db, #8b45b3);
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  margin-top: 1.5rem;
+  text-shadow: 0 2px 15px rgba(52, 152, 219, 0.4);
+}
+
+h3 {
+  color: #e8e5d9;
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+button {
+  background: linear-gradient(145deg, #3498db, #2980b9);
+  color: #fff;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 0.8rem 1.5rem;
+  margin: 0.4rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 6px 20px rgba(52, 152, 219, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  background: linear-gradient(145deg, #2ecc71, #27ae60);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 10px 30px rgba(46, 204, 113, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+#cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.75rem;
+  padding: 1rem 1rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  justify-items: center;
+  align-items: start;
+}
+
+#pokedex-sort-controls {
+  display: block;
+  margin: 0 0 0.5rem 0;
+}
+
+.pokedex-toolbar {
+  position: sticky;
+  top: 30px;
+  z-index: 5;
+  padding: 0.3rem 0.5rem;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(145deg, rgba(26,31,46,0.55), rgba(35,39,54,0.55));
+  border: 1px solid rgba(139,69,179,0.35);
+  border-radius: 8px;
+}
+
+.pokedex-toolbar .toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pokedex-toolbar .toolbar-row.meta {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.chip {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(139,69,179,0.35);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.2rem 0.5rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.chip.active {
+  background: linear-gradient(145deg, #8b45b3, #6a3093);
+  border-color: rgba(255,255,255,0.45);
+}
+
+.search-wrap input[type="search"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(139,69,179,0.35);
+  color: #fff;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  min-width: 200px;
+  font-size: 0.85rem;
+}
+
+#pokedex-sort-controls button, .pokedex-toolbar #sort-rarity-btn {
+  background: linear-gradient(145deg, #8b45b3, #6a3093);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Titres par onglet (couleurs distinctes) */
+/* revert custom title colors for consistency */
+
+#cards > div {
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(210, 192, 34, 0.6) !important;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+#cards > div::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: all 0.5s;
+}
+
+#cards > div:hover::before {
+  left: 100%;
+}
+
+#cards > div:hover {
+  border-color: rgba(255, 215, 0, 0.9) !important;
+  box-shadow: 
+    0 15px 60px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(255, 215, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-10px) scale(1.05) !important;
+}
+
+#cards img {
+  width: 80px;
+  margin: 6px 6px 4px;
+  border-radius: 12px;
+  filter: drop-shadow(0 0 10px rgba(139, 69, 179, 0.4));
+  transition: all 0.25s ease;
+}
+
+#cards > div:hover img {
+  transform: scale(1.08) rotate(3deg);
+  filter: drop-shadow(0 0 18px rgba(52, 152, 219, 0.6));
+}
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+/Edge Legacy */
+}
+*::-webkit-scrollbar { width:0; height:0; }
+/* Cartes Pokémon */
+.pokemon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 8px 8px 10px;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 2px solid #d2c022ff;
+  will-change: transform;
+  transform: scale(1);
+  min-height: 160px;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* revert name styling to previous minimal */
+
+/* remove rarity ribbon to restore original look */
+
+.pokemon-card.rarity-1 { background: #585d60ff; }
+.pokemon-card.rarity-2 { background: #3498dbff; }
+.pokemon-card.rarity-3 { background: #9b59b6ff; }
+.pokemon-card.rarity-4 { background: linear-gradient(135deg, #FFD700 0%, #FF69B4 50%, #9b59b6ff 100%); }
+.pokemon-card.rarity-5 { background: linear-gradient(135deg, #00d4ff 0%, #ff00ff 25%, #ffed00 50%, #00ff88 75%, #00d4ff 100%); }
+
+.pokemon-card.shiny {
+  position: relative;
+  border: 3px solid transparent;
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 0, 128, 0.25) 0%,
+      rgba(255, 140, 0, 0.25) 12.5%,
+      rgba(255, 237, 0, 0.25) 25%,
+      rgba(0, 255, 0, 0.25) 37.5%,
+      rgba(0, 255, 255, 0.25) 50%,
+      rgba(0, 128, 255, 0.25) 62.5%,
+      rgba(128, 0, 255, 0.25) 75%,
+      rgba(255, 0, 128, 0.25) 100%) padding-box,
+    linear-gradient(45deg, 
+      #ff0080 0%, 
+      #ff8c00 12.5%, 
+      #ffed00 25%, 
+      #00ff00 37.5%,
+      #00ffff 50%, 
+      #0080ff 62.5%, 
+      #8000ff 75%, 
+      #ff0080 100%) border-box;
+  background-size: 200% 200%;
+  box-shadow:
+    0 0 12px rgba(255, 215, 0, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.12);
+  /* Stopper les animations en continu pour éviter les lags; on déclenchera ponctuellement via .shiny-animate */
+  animation: none;
+  overflow: hidden;
+}
+
+.pokemon-card.shiny::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 0, 255, 0.4) 25%,
+    rgba(255, 255, 255, 0.8) 50%, 
+    rgba(0, 255, 255, 0.4) 75%,
+    transparent 100%);
+  /* Par défaut, aucun balayage continu */
+  animation: none;
+  pointer-events: none;
+  z-index: 1;
+  display: none;
+}
+
+/* Animation légère ponctuelle au moment de l'obtention/affichage */
+.pokemon-card.shiny.shiny-animate {
+  animation: holoShimmer 1.2s linear 1;
+}
+.pokemon-card.shiny.shiny-animate::before {
+  display: block;
+  animation: holoSweep 0.9s ease-in-out 1;
+}
+
+.pokemon-card.shiny b,
+.pokemon-card.shiny small,
+.pokemon-card.shiny .card-count {
+  position: relative;
+  z-index: 2;
+}
+
+.pokemon-card.shiny img {
+  position: relative;
+  z-index: 2;
+  filter: brightness(1.1) drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+}
+
+/* Booster reveal: utiliser exactement les styles des cartes du Pokédex (pas d'override visuel) */
+
+@keyframes holoShimmer {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes holoSweep {
+  0%, 100% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+}
+
+.pokemon-card:hover {
+  transform: scale(1.05);
+}
+
+.pokemon-card.pulse {
+  animation: cardPulse 0.15s ease;
+}
+
+@keyframes cardPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.card-rarity {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.card-count {
+  display: inline-block;
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 10px rgba(243, 156, 18, 0.35);
+  margin-top: 4px;
+}
+
+/* Bloc de stats sous les cartes (séparé et lisible) */
+.card-stats {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 6px 10px;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.card-stats span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.card-stats .st-atk { border: 1px solid rgba(231, 76, 60, 0.6); }
+.card-stats .st-def { border: 1px solid rgba(52, 152, 219, 0.6); }
+.card-stats .st-vit { border: 1px solid rgba(155, 89, 182, 0.6); }
+.card-stats .st-hp  { border: 1px solid rgba(46, 204, 113, 0.6); }
+
+/* Conteneur des améliorations */
+#upgrades {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(245, 245, 245, 0.9));
+  backdrop-filter: blur(10px);
+  padding: 1.2rem;
+  border-radius: 20px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  max-width: 860px;
+  margin: 0.6rem auto 0;
+  border: 2px solid rgba(139, 69, 179, 0.2);
+}
+
+/* Carte d'amélioration */
+.upgrade-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: white;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border-radius: 16px;
+  border: 2px solid #e0e0e0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pulse visuel lors d'une amélioration achetée sans perturber le scroll */
+.upgrade-card.upgrade-pulse {
+  outline: 2px solid #ffd700;
+  box-shadow: 0 0 10px rgba(255,215,0,0.7);
+  animation: upgradePulse 0.6s ease;
+}
+
+@keyframes upgradePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* État verrouillé (grisé) */
+.upgrade-card.locked {
+  opacity: 0.5;
+  filter: grayscale(1);
+  background: #f5f5f5;
+  border-color: #d0d0d0;
+}
+
+.upgrade-card.locked .upgrade-buy-btn {
+  display: none;
+}
+
+.upgrade-card.locked .upgrade-checkmark {
+  display: none;
+}
+
+/* État disponible (achetable) */
+.upgrade-card.available {
+  border-color: #8b45b3;
+  box-shadow: 
+    0 6px 25px rgba(139, 69, 179, 0.4),
+    0 0 25px rgba(139, 69, 179, 0.3);
+}
+
+.upgrade-card.available .upgrade-buy-btn {
+  display: inline-block;
+}
+
+.upgrade-card.available .upgrade-checkmark {
+  display: none;
+}
+
+/* État acheté (coché) */
+.upgrade-card.purchased {
+  background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
+  border-color: #4caf50;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.upgrade-card.purchased .upgrade-buy-btn {
+  display: none;
+}
+
+.upgrade-card.purchased .upgrade-checkmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.upgrade-card.purchased::after {
+  content: '✓';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 2.5rem;
+  color: #4caf50;
+  opacity: 0.2;
+  font-weight: 900;
+}
+
+/* Icône de l'amélioration */
+.upgrade-icon {
+  font-size: 3rem;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #8b45b3, #3498db);
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(139, 69, 179, 0.4);
+  flex-shrink: 0;
+}
+
+.upgrade-card.purchased .upgrade-icon {
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+}
+
+.upgrade-card.locked .upgrade-icon {
+  background: linear-gradient(145deg, #9e9e9e, #757575);
+}
+
+/* Contenu de l'amélioration */
+.upgrade-content {
+  flex: 1;
+  color: #333;
+}
+
+.upgrade-name {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.upgrade-card.purchased .upgrade-name {
+  color: #2e7d32;
+}
+
+.upgrade-level {
+  display: inline-block;
+  background: linear-gradient(135deg, #8b45b3, #3498db);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 8px rgba(139, 69, 179, 0.3);
+}
+
+.upgrade-card.purchased .upgrade-level {
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+}
+
+.upgrade-description {
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* Pied de carte */
+.upgrade-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.upgrade-cost {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f39c12;
+  background: rgba(243, 156, 18, 0.1);
+  padding: 0.4rem 1rem;
+  border-radius: 12px;
+}
+
+.upgrade-buy-btn {
+  background: linear-gradient(145deg, #8b45b3, #6a3093);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 15px rgba(139, 69, 179, 0.4);
+}
+
+.upgrade-buy-btn:hover {
+  background: linear-gradient(145deg, #a855c9, #8b45b3);
+  box-shadow: 0 6px 20px rgba(139, 69, 179, 0.6);
+}
+
+.upgrade-buy-btn:active {
+  box-shadow: 0 2px 10px rgba(139, 69, 179, 0.4);
+}
+
+input, select {
+  background: linear-gradient(145deg, rgba(26, 31, 46, 0.8), rgba(35, 39, 54, 0.7));
+  color: #e8e5d9;
+  border: 2px solid rgba(139, 69, 179, 0.3);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: rgba(52, 152, 219, 0.6);
+  box-shadow: 0 0 20px rgba(52, 152, 219, 0.4);
+}
+
+input::placeholder {
+  color: rgba(232, 229, 217, 0.5);
+}
+
+#bonus {
+  margin: 1rem 0;
+  font-size: 40px;
+  color: #27ae60;
+  display: flex;
+  justify-content: flex-end;
+}
+
+#battle-container {
+  margin: 0.3rem auto 0;
+  max-width: 1180px;
+  padding: 0.4rem 0.6rem;
+}
+
+#battle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 0.8rem;
+  align-items: stretch;
+  height: 100%;
+}
+
+.battle-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: calc(100% - 0.8rem);
+}
+
+.battle-col.left #pokemon-selection,
+.battle-col.left #battle-mode-selection {
+  flex: 0 0 auto;
+}
+
+.battle-col.center #battle-area {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.battle-col.right #battle-log {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (max-width: 1050px) {
+  #battle-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .battle-col {
+    min-height: auto;
+  }
+}
+
+#start-battle {
+  background: linear-gradient(145deg, #f39c12, #e67e22);
+  font-size: 1.15rem;
+  padding: 0.8rem 2rem;
+  margin-top: 0.6rem;
+  box-shadow: 
+    0 10px 40px rgba(243, 156, 18, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+}
+
+#start-battle:hover {
+  background: linear-gradient(145deg, #e74c3c, #c0392b);
+  box-shadow: 
+    0 15px 50px rgba(231, 76, 60, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transform: translateY(-5px) scale(1.08);
+}
+
+#booster-controls {
+  margin: 2rem 0;
+}
+
+#booster-controls button {
+  background: linear-gradient(145deg, #f39c12, #e67e22);
+  font-size: 1.2rem;
+  padding: 1.2rem 2.5rem;
+  box-shadow: 
+    0 10px 35px rgba(243, 156, 18, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border-radius: 18px;
+}
+
+#booster-controls button:hover {
+  background: linear-gradient(145deg, #2ecc71, #27ae60);
+  box-shadow: 
+    0 12px 45px rgba(46, 204, 113, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+#pokemon-selection {
+  margin: 0.5rem auto;
+  padding: 0.5rem 0.6rem;
+  background: linear-gradient(145deg, rgba(26, 31, 46, 0.75), rgba(35, 39, 54, 0.65));
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  border: 1px solid rgba(139, 69, 179, 0.25);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  max-width: 560px;
+}
+
+#battle-area {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  margin: 0.5rem 0;
+  gap: 0.8rem;
+  flex-wrap: nowrap;
+  flex-direction: row;
+}
+
+.battle-side {
+  flex: 1;
+  min-width: 200px;
+  max-width: 50%;
+  padding: 0.6rem;
+  text-align: center;
+  background: linear-gradient(145deg, rgba(26, 31, 46, 0.68), rgba(35, 39, 54, 0.58));
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  border: 1px solid rgba(139, 69, 179, 0.25);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.battle-side:hover {
+  border-color: rgba(52, 152, 219, 0.5);
+  box-shadow: 
+    0 20px 60px rgba(52, 152, 219, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+}
+
+.battle-side img {
+  width: 75px;
+  height: 75px;
+  margin: 0.5rem;
+  filter: drop-shadow(0 0 26px rgba(139, 69, 179, 0.55));
+  transition: all 0.3s ease;
+}
+
+.battle-side:hover img {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 40px rgba(52, 152, 219, 0.8));
+}
+
+.pokemon-info {
+  background: linear-gradient(145deg, rgba(26, 31, 46, 0.9), rgba(35, 39, 54, 0.8));
+  backdrop-filter: blur(10px);
+  padding: 0.8rem;
+  border-radius: 16px;
+  margin: 0.5rem;
+  border: 2px solid rgba(52, 152, 219, 0.3);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.pokemon-info:hover {
+  border-color: rgba(139, 69, 179, 0.5);
+  box-shadow: 
+    0 15px 50px rgba(139, 69, 179, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+}
+
+.pokemon-info img {
+  filter: drop-shadow(0 0 20px rgba(139, 69, 179, 0.5));
+  transition: all 0.3s ease;
+}
+
+.pokemon-info:hover img {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 30px rgba(139, 69, 179, 0.8));
+}
+
+.pokemon-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+
+.pokemon-stats span {
+  background: linear-gradient(145deg, rgba(52, 152, 219, 0.2), rgba(139, 69, 179, 0.2));
+  padding: 0.3rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.pokemon-stats span:hover {
+  background: linear-gradient(145deg, rgba(52, 152, 219, 0.3), rgba(139, 69, 179, 0.3));
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+#battle-log {
+  background: linear-gradient(145deg, rgba(26, 31, 46, 0.88), rgba(35, 39, 54, 0.78));
+  backdrop-filter: blur(12px);
+  padding: 1.1rem;
+  border-radius: 16px;
+  max-height: 170px;
+  overflow-y: auto;
+  text-align: left;
+  border: 1px solid rgba(139, 69, 179, 0.25);
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  margin-top: 0.8rem;
+}
+
+#battle-log::-webkit-scrollbar {
+  width: 8px;
+}
+
+#battle-log::-webkit-scrollbar-track {
+  background: rgba(26, 31, 46, 0.5);
+  border-radius: 10px;
+}
+
+#battle-log::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b45b3, #3498db);
+  border-radius: 10px;
+}
+
+#battle-log::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a855c9, #52a8e0);
+}
+
+#battle-log p {
+  margin: 0.8rem 0;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(139, 69, 179, 0.2);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  background: rgba(52, 152, 219, 0.05);
+}
+
+#battle-log p:hover {
+  background: rgba(52, 152, 219, 0.15);
+  transform: translateX(5px);
+}
+
+#battle-mode-selection {
+  margin: 1rem auto;
+  text-align: center;
+}
+
+.mode-button {
+  padding: 0.8rem 1.5rem;
+  margin: 0 0.6rem;
+  background: linear-gradient(145deg, rgba(52, 73, 94, 0.5), rgba(44, 62, 80, 0.6));
+  border: 1px solid rgba(139, 69, 179, 0.3);
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.mode-button:hover {
+  border-color: rgba(52, 152, 219, 0.6);
+  box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+  transform: translateY(-3px);
+}
+
+.mode-button.active {
+  background: linear-gradient(145deg, #8b45b3, #6a3093);
+  border-color: #a855c9;
+  box-shadow: 
+    0 10px 30px rgba(139, 69, 179, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.player-select {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(52, 73, 94, 0.5), rgba(44, 62, 80, 0.6));
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(52, 152, 219, 0.3);
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.player-select:hover {
+  border-color: rgba(139, 69, 179, 0.5);
+  box-shadow: 
+    0 10px 40px rgba(139, 69, 179, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px);
+}
+
+.player-select select {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: linear-gradient(145deg, rgba(52, 73, 94, 0.9), rgba(44, 62, 80, 0.85));
+  color: #ffffff;
+  border: 2px solid rgba(139, 69, 179, 0.5);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.player-select select:hover {
+  border-color: rgba(52, 152, 219, 0.8);
+  box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+}
+
+.player-select select option {
+  background: rgba(26, 31, 46, 0.95);
+  color: #ffffff;
+  padding: 0.5rem;
+}
+
+.battle-controls {
+  margin-top: 1rem;
+}
+
+.battle-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.attack-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.battle-controls button {
+  margin: 0;
+  background: linear-gradient(145deg, #2ecc71, #27ae60);
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+}
+
+.battle-controls button:hover:not(:disabled) {
+  background: linear-gradient(145deg, #3498db, #2980b9);
+  box-shadow: 0 8px 25px rgba(52, 152, 219, 0.5);
+}
+
+.battle-controls .stun-btn {
+  background: linear-gradient(145deg, #9b59b6, #8e44ad);
+  box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4);
+}
+
+.battle-controls .stun-btn:hover:not(:disabled) {
+  background: linear-gradient(145deg, #a855c9, #9b4dca);
+  box-shadow: 0 8px 25px rgba(168, 85, 201, 0.5);
+}
+
+.battle-controls .heal-btn {
+  background: linear-gradient(145deg, #e74c3c, #c0392b);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+}
+
+.battle-controls .heal-btn:hover:not(:disabled) {
+  background: linear-gradient(145deg, #f39c12, #e67e22);
+  box-shadow: 0 8px 25px rgba(243, 156, 18, 0.5);
+}
+
+.battle-controls button:disabled {
+  background: linear-gradient(145deg, rgba(127, 140, 141, 0.3), rgba(95, 106, 107, 0.4));
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+  transform: none !important;
+}
+
+/* Effet flottant des dégâts en combat 3v3 */
+.damage-float {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: radial-gradient(circle at center, rgba(231,76,60,0.9), rgba(192,57,43,0.85));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(231,76,60,0.5);
+  pointer-events: none;
+  animation: damageFloat 0.9s ease-out forwards;
+  opacity: 0;
+  letter-spacing: 0.5px;
+}
+
+@keyframes damageFloat {
+  0% { opacity: 0; transform: translateX(-50%) translateY(0) scale(0.7); }
+  15% { opacity: 1; transform: translateX(-50%) translateY(-6px) scale(1); }
+  70% { opacity: 0.9; transform: translateX(-50%) translateY(-26px) scale(1.05); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-38px) scale(0.9); }
+}
+
+/* Flash sur la barre de PV lors d'un coup reçu */
+.hp-hit {
+  animation: hpHitFlash 0.5s ease;
+}
+@keyframes hpHitFlash {
+  0% { filter: brightness(1) saturate(1); }
+  35% { filter: brightness(1.6) saturate(1.4); }
+  100% { filter: brightness(1) saturate(1); }
+}
+
+.player-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: transparent;
+  background: linear-gradient(135deg, #3498db, #8b45b3);
+  background-clip: text;
+  -webkit-background-clip: text;
+  margin-bottom: 1rem;
+}
+
+#player2-container {
+  display: none;
+}
+
+#player2-container.visible {
+  display: block;
+}
+
+/* Media queries pour les petits écrans */
+@media screen and (max-width: 1200px) {
+  .header-controls {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    min-height: auto;
+  }
+  .tab-buttons { justify-self: center; }
+  .level-display { order: 2; }
+  .points-lang-wrapper { justify-content: center; order: 3; }
+  .tabs-container { margin-top: 100px; }
+  .tab-content { height: calc(100vh - 100px); }
+}
+
+@media screen and (max-width: 768px) {
+  .header-controls {
+    grid-template-columns: 1fr;
+    padding: 0.5rem;
+  }
+  
+  .tab-select {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  
+  .level-display {
+    min-width: 200px;
+  }
+  
+  .xp-bar-container {
+    width: 200px;
+    height: 20px;
+  }
+  
+  .level-info {
+    font-size: 0.95rem;
+  }
+  
+  .points-display {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+  
+  #lang-select {
+    padding: 0.5rem 0.8rem;
+  }
+}
+
+/* ================= Booster Opening Animation ================= */
+.booster-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.65), rgba(0,0,0,0.9));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20000;
+  backdrop-filter: blur(4px);
+  animation: overlayAppear 0.35s ease;
+}
+
+@keyframes overlayAppear {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.booster-overlay.fade-out {
+  animation: overlayFadeOut 0.35s ease forwards;
+}
+@keyframes overlayFadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.booster-pack {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  /* pas de cadre, pas d'arrière-plan, pas de padding */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  overflow: visible;
+  transform: translateY(0) scale(0.92);
+}
+
+.booster-pack.shake {
+  animation: boosterShake 0.55s ease-in-out;
+}
+@keyframes boosterShake {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  15% { transform: translateY(-6px) rotate(-2deg); }
+  30% { transform: translateY(4px) rotate(2deg); }
+  45% { transform: translateY(-4px) rotate(-1.5deg); }
+  60% { transform: translateY(3px) rotate(1.5deg); }
+  75% { transform: translateY(-2px) rotate(-1deg); }
+  90% { transform: translateY(1px) rotate(0.5deg); }
+}
+
+.booster-pack.glow::after {
+  content: none;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+
+.booster-pack.open {
+  animation: boosterBurst 0.4s ease forwards;
+}
+@keyframes boosterBurst {
+  0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+  30% { transform: scale(1.08) rotate(2deg); filter: brightness(1.25); }
+  60% { transform: scale(0.95) rotate(-2deg); filter: brightness(1.15); }
+  100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+}
+
+.booster-pack-img {
+  width: clamp(320px, 40vmin, 480px); /* encore plus gros pour un effet premium */
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+  z-index: 2;
+}
+
+.booster-glow {
+  display: none;
+}
+@keyframes glowReveal {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.booster-tip {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+  animation: tipPulse 1.3s ease-in-out infinite;
+}
+@keyframes tipPulse {
+  0%,100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.booster-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #ffd700, #ff8c00);
+  border-radius: 50%;
+  box-shadow: 0 0 8px 3px rgba(255,215,0,0.6);
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: particleFly 0.9s ease forwards;
+  pointer-events: none;
+}
+@keyframes particleFly {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+  70% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2); opacity: 0; }
+}
+
+/* Affichage des cartes révélées dans le booster */
+.booster-cards-reveal {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+  animation: cardsAppear 0.5s ease forwards;
+}
+
+@keyframes cardsAppear {
+  0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.booster-revealed-card {
+  /* Remove framed wrapper: let inner .pokemon-card provide its own background/colors */
+  background: transparent;
+  border: none;
+  padding: 0; /* eliminate extra dark padding area */
+  box-shadow: none; /* remove black frame shadow */
+  animation: cardPop 0.4s ease backwards;
+  display: flex; /* center the created card if needed */
+  align-items: stretch;
+  justify-content: center;
+}
+
+.booster-revealed-card:nth-child(1) { animation-delay: 0.1s; }
+.booster-revealed-card:nth-child(2) { animation-delay: 0.2s; }
+.booster-revealed-card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes cardPop {
+  0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+  60% { transform: scale(1.05) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.booster-revealed-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 0.5rem 0;
+}
+
+.revealed-card-name {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.revealed-card-rarity {
+  font-size: 0.9rem;
+  color: #ffd700;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.booster-validate-btn {
+  background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(39,174,96,0.4);
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.booster-validate-btn:hover {
+  background: linear-gradient(135deg, #229954 0%, #1e8449 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(39,174,96,0.6);
+}
+
+.booster-validate-btn:active {
+  transform: translateY(0);
+}
+
+/* Animation pour les cartes shiny */
+@keyframes shinyPulse {
+  0%, 100% { 
+    opacity: 1; 
+    text-shadow: 0 0 10px #FFD700, 0 0 20px #FF69B4;
+  }
+  50% { 
+    opacity: 0.85; 
+    text-shadow: 0 0 15px #FFD700, 0 0 30px #FF69B4, 0 0 40px #FFD700;
+  }
+}
+
+/* Carte shiny avec effet spécial holographique */
+.shiny-card {
+  position: relative;
+  border: 4px solid transparent !important;
+  background: linear-gradient(45deg, #1a1a1a, #2d2d2d) padding-box,
+              linear-gradient(45deg, 
+                #ff0080 0%, 
+                #ff8c00 12.5%, 
+                #ffed00 25%, 
+                #00ff00 37.5%,
+                #00ffff 50%, 
+                #0080ff 62.5%, 
+                #8000ff 75%, 
+                #ff0080 100%) border-box !important;
+  background-size: 200% 200%;
+  box-shadow: 
+    0 0 30px rgba(255, 0, 128, 0.5),
+    0 0 50px rgba(0, 255, 255, 0.3),
+    0 0 70px rgba(255, 215, 0, 0.4),
+    inset 0 0 30px rgba(255, 255, 255, 0.1) !important;
+  animation: shinyCardGlow 1.5s ease-in-out infinite, 
+             shinyFloat 3s ease-in-out infinite,
+             holoGradient 4s linear infinite;
+  overflow: hidden;
+}
+
+@keyframes holoGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes shinyCardGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 30px rgba(255, 0, 128, 0.5),
+      0 0 50px rgba(0, 255, 255, 0.3),
+      0 0 70px rgba(255, 215, 0, 0.4),
+      inset 0 0 30px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 40px rgba(255, 0, 255, 0.6),
+      0 0 70px rgba(0, 255, 255, 0.5),
+      0 0 100px rgba(255, 215, 0, 0.6),
+      inset 0 0 40px rgba(255, 255, 255, 0.2);
+  }
+}
+
+@keyframes shinyFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.03);
+  }
+}
+
+/* Effet de brillance holographique dynamique pour carte shiny */
+.shiny-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(115deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 45%, 
+    rgba(255, 255, 255, 0.8) 50%, 
+    rgba(255, 255, 255, 0.3) 55%, 
+    transparent 100%);
+  background-size: 200% 100%;
+  border-radius: 12px;
+  opacity: 0.6;
+  z-index: 1;
+  animation: holoShine 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes holoShine {
+  0%, 100% {
+    background-position: -200% 0;
+  }
+  50% {
+    background-position: 200% 0;
+  }
+}
+
+/* Particules sparkle pour carte shiny */
+.shiny-card::after {
+  content: '✨';
+  position: absolute;
+  top: -20px;
+  right: -15px;
+  font-size: 2.5rem;
+  animation: shinySpark 2s ease-in-out infinite;
+  text-shadow: 0 0 20px #FFD700;
+  pointer-events: none;
+}
+
+@keyframes shinySpark {
+  0%, 100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    opacity: 0.7;
+    transform: rotate(15deg) scale(1.2);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(-15deg) scale(0.9);
+  }
+  75% {
+    opacity: 0.8;
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+/* Animations de victoire et défaite en combat */
+@keyframes battleVictory {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  25% {
+    transform: scale(1.2) rotate(5deg);
+    filter: brightness(1.5) drop-shadow(0 0 30px #FFD700);
+  }
+  50% {
+    transform: scale(1.15) rotate(-5deg);
+    filter: brightness(1.8) drop-shadow(0 0 50px #FFD700);
+  }
+  75% {
+    transform: scale(1.25) rotate(3deg);
+    filter: brightness(1.5) drop-shadow(0 0 30px #FFD700);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes battleDefeat {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1) grayscale(0);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(0.95) rotate(-3deg);
+    filter: brightness(0.7) grayscale(0.3);
+  }
+  50% {
+    transform: scale(0.9) rotate(3deg);
+    filter: brightness(0.5) grayscale(0.6);
+    opacity: 0.7;
+  }
+  75% {
+    transform: scale(0.85) rotate(-2deg);
+    filter: brightness(0.4) grayscale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(0.8) rotate(0deg);
+    filter: brightness(0.3) grayscale(1);
+    opacity: 0.4;
+  }
+}
+
+.battle-victory-animation {
+  animation: battleVictory 1.5s ease-in-out;
+}
+
+.battle-defeat-animation {
+  animation: battleDefeat 1.5s ease-in-out forwards;
+}
+
+/* Overlay de victoire/défaite */
+.battle-result-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  pointer-events: none;
+  animation: fadeInOut 2s ease-in-out;
+}
+
+.battle-result-overlay.victory {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+}
+
+.battle-result-overlay.defeat {
+  background: radial-gradient(circle, rgba(139, 0, 0, 0.3) 0%, transparent 70%);
+}
+
+.battle-result-text {
+  font-size: 5rem;
+  font-weight: 900;
+  text-shadow: 0 0 30px currentColor;
+  animation: resultTextPulse 2s ease-in-out;
+}
+
+.battle-result-overlay.victory .battle-result-text {
+  color: #FFD700;
+  text-shadow: 
+    0 0 20px #FFD700,
+    0 0 40px #FFD700,
+    0 0 60px #FF8C00,
+    0 0 80px #FF8C00;
+}
+
+.battle-result-overlay.defeat .battle-result-text {
+  color: #DC143C;
+  text-shadow: 
+    0 0 20px #DC143C,
+    0 0 40px #8B0000,
+    0 0 60px #8B0000;
+}
+
+@keyframes fadeInOut {
+  0%, 100% {
+    opacity: 0;
+  }
+  20%, 80% {
+    opacity: 1;
+  }
+}
+
+@keyframes resultTextPulse {
+  0%, 100% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* ============================================================= */
+@media screen and (max-height: 800px) {
+  .clickable-image { max-width: 34vmin; width: 34vmin; }
+  #upgrades { padding: 0.9rem; }
+  #pokemon-selection { padding: 1rem; margin: 0.8rem auto; }
+  #battle-area { margin: 0.8rem 0; gap: 1rem; }
+  .battle-side { padding: 0.9rem; }
+  .battle-side img { width: 90px; height: 90px; margin: 0.8rem; }
+  #battle-log { max-height: 180px; }
+}
+/* Breakpoint supplémentaire pour écrans très bas (≤700px de hauteur) */
+@media screen and (max-height: 700px) {
+  .clickable-image { max-width: 30vmin; width: 30vmin; }
+  #battle-container { padding: 0.3rem 0.5rem; }
+  #pokemon-selection { padding: 0.45rem 0.5rem; margin: 0.45rem auto; border-radius: 16px; }
+  #battle-area { margin: 0.4rem 0; gap: 0.6rem; }
+  .battle-side { padding: 0.5rem; border-radius: 16px; }
+  .battle-side img { width: 78px; height: 78px; margin: 0.55rem; }
+  #battle-log { max-height: 150px; padding: 0.9rem; }
+  .mode-button { padding: 0.6rem 1.1rem; font-size: 0.9rem; }
+  .battle-controls button { padding: 0.8rem 1.1rem; font-size: 0.9rem; }
+}
+/* ============================================================= */
+/* Syst�me de s�lection d'�quipe pour combat */
+/* ============================================================= */
+
+#team-selection {
+  text-align: center;
+  padding: 2rem;
+}
+
+#team-selection h3 {
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(231, 76, 60, 0.3);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.team-slots {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.team-slot {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border: 2px solid #e74c3c;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 150px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-slot:hover {
+  transform: translateY(-5px);
+  border-color: #3498db;
+  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+}
+
+.team-slot-image {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 0 auto 0.5rem auto;
+  display: block;
+}
+
+.team-slot-name {
+  color: #ffffff;
+  font-weight: bold;
+  margin: 0;
+}
+
+#start-battle-btn {
+  background: linear-gradient(145deg, #e74c3c, #c0392b);
+  color: white;
+  border: none;
+  padding: 1rem 3rem;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+#start-battle-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+}
+
+#battle-screen {
+  background: #0f0f1e;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 2px solid #e74c3c;
+}
+
+.battle-area {
+  min-height: 400px;
+}
+
+.battle-action-btn {
+  background: linear-gradient(145deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 0.3rem;
+}
+
+.battle-action-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+}
+
+.battle-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.battle-log {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #ecf0f1;
+}
+
+.battle-pokemon {
+  transition: all 0.3s ease;
+}
+
+.battle-pokemon:hover {
+  transform: scale(1.02);
+}
+
+/* ============================================================= */
+/* Conteneur de boosters */
+/* ============================================================= */
+
+.booster-container {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+
+.booster-button {
+  position: relative;
+  background: linear-gradient(145deg, rgba(155, 89, 182, 0.95), rgba(142, 68, 173, 0.9));
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  color: white;
+  padding: 1.8rem 2.5rem;
+  border-radius: 16px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  min-width: 220px;
+  box-shadow: 
+    0 8px 25px rgba(155, 89, 182, 0.35),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+}
+
+.booster-button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: rotate(45deg);
+  transition: all 0.6s;
+}
+
+.booster-button:hover::before {
+  left: 100%;
+}
+
+.booster-button:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 
+    0 12px 35px rgba(155, 89, 182, 0.5),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.booster-button:active {
+  transform: translateY(-3px) scale(0.98);
+}
+
+.booster-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.booster-button.premium {
+  background: linear-gradient(145deg, rgba(231, 76, 60, 0.95), rgba(192, 57, 43, 0.9));
+  box-shadow: 
+    0 8px 25px rgba(231, 76, 60, 0.35),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.booster-button.premium:hover {
+  box-shadow: 
+    0 12px 35px rgba(231, 76, 60, 0.5),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.booster-button.ultimate {
+  background: linear-gradient(145deg, rgba(243, 156, 18, 0.95), rgba(230, 126, 34, 0.9));
+  box-shadow: 
+    0 8px 25px rgba(243, 156, 18, 0.35),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.booster-button.ultimate:hover {
+  box-shadow: 
+    0 12px 35px rgba(243, 156, 18, 0.5),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
